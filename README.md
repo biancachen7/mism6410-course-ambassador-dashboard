@@ -80,4 +80,4 @@ Download `mism6410_course_ambassador_dashboard.twbx` and open it in Tableau Desk
 
 ## About
 
-Group course project for MISM 6410 Information Visuals & Dashboards for Business, MS in Business Analytics, Northeastern University (Fall 2026). Course details shown on the dashboard (credits, campus, term) are our student ambassador framing.
+MISM 6410 Information Visuals & Dashboards for Business course project
