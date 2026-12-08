@@ -48,6 +48,32 @@ Data retrieved December 2026.
 
 **O\*NET attribution:** This project includes information from the O\*NET Database by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). Used under the [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license. O\*NET® is a trademark of USDOL/ETA. The data has been filtered and reformatted for this dashboard; USDOL/ETA has not approved, endorsed, or tested these modifications. Tableau job posting shares come from Lightcast via O\*NET OnLine and are shown as aggregated figures with attribution.
 
+## Reproduce the data
+
+`scripts/data_pipeline.py` rebuilds every CSV the workbook reads.
+
+```bash
+pip install -r requirements.txt
+
+# Rebuild from the raw snapshot in data/raw/ (no internet needed)
+python scripts/data_pipeline.py --offline
+
+# Pull fresh numbers from the BLS Public Data API, the BLS OEWS national flat files and the O*NET database
+# (optional: export BLS_API_KEY=... to raise the API limit from 25 to 50 series per request)
+python scripts/data_pipeline.py
+
+# Compare a rebuild with the committed CSVs instead of overwriting them
+python scripts/data_pipeline.py --offline --check
+```
+
+What the pipeline does:
+
+1. **Pulls** May 2025 employment and annual wage percentiles (25th, median, 75th) for 8 occupations in 3 areas through the BLS Public Data API, national employment for 2021 to 2023 from the OEWS flat files, and the O\*NET importance score for "Interpreting the Meaning of Information for Others".
+2. **Calculates** the pay spread inside each role (75th minus 25th percentile), the median raise from switching to data scientist, each role's employment index (2021 = 100), and converts O\*NET importance from its 1 to 5 scale to the 0 to 100 scale shown on O\*NET OnLine.
+3. **Shapes** three tidy CSVs with the exact columns the Tableau data sources expect.
+
+Two inputs have no API and are kept as documented constants in the script: BLS Employment Projections 2025 to 2035 (Table 1.2) and the Tableau share of job postings from O\*NET OnLine.
+
 ## How to open
 
 Download `mism6410_course_ambassador_dashboard.twbx` and open it in Tableau Desktop or Tableau Public (version 2026.2 or later).
